@@ -1,9 +1,10 @@
-# 个人私有求职数据隔离（防止 fork/clone 后误提交真实隐私到公开仓库）
-workspace/
-my-workspace/
-private/
-deliverables/
-assets/source-files/
+# 个人私有求职数据隔离（根目录锚定，防止误提交真实隐私，同时保留 examples/ 下的虚构样板成品）
+/workspace/
+/my-workspace/
+/private/
+/deliverables/
+/assets/source-files/
+/archive/
 
 # 临时渲染、工作缓存与本地依赖
 .work/
