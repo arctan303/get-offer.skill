@@ -1,0 +1,21 @@
+# Phase 01：全局契约、双层工作区隔离与隐私防呆
+
+- **目标与范围**：
+  - 编写脱敏通用的求职全局规则 `AGENTS.md`（定义唯一事实源、三级采信与力度保护、归因与交付阶段边界、三态交付规则、外发授权与抗提示注入边界）。
+  - 建立系统框架层与个人求职数据层的物理隔离目录模板（`templates/workspace-skeleton/`）。
+  - 实现 `scripts/init_workspace.py`（在指定路径或本地 `workspace/` 一键生成空白个人求职库，含结构化事实卡模板、岗位族模板、台账与长期决策模板）与 `scripts/privacy_check.py`（检查公开仓库跟踪文件/暂存区是否混入手机号、邮箱、身份证号或真实个人简历二进制，以及绝对零残留原工作区私人信息）。
+- **非目标**：本阶段不生成 DOCX/PDF，不编写细分 `SKILL.md`。
+- **依据**：[Product-Spec.md](../Product-Spec.md) `REQ-01`、`REQ-02`、`AC-01`。
+- **depends_on**：无。
+- **supersedes**：无。
+- **任务与预期产物**：
+  - `AGENTS.md`
+  - `templates/workspace-skeleton/`（含 `README.md`、`docs/README.md`、`docs/basic-info.md`、`docs/education.md`、`docs/experience.md`、`docs/skills.md`、`docs/awards-certificates.md`、`docs/decisions.md`、`docs/projects/_template.md`、`docs/targets/_template.md`、`docs/applications/_pipeline-template.md`、`docs/evidence/conflicts-and-open-questions.md`）
+  - `scripts/init_workspace.py`
+  - `scripts/privacy_check.py`
+- **验收与验证**：
+  - 在临时目录执行 `python scripts/init_workspace.py --target <tmp>`，检查生成的目录结构、相对链接完整无误且支持幂等安全保护（不覆盖已有用户记录）。
+  - 构造包含模拟手机号、身份证号和未忽略个人 PDF 的测试目录执行 `python scripts/privacy_check.py`，验证能准确拦截并报错；对仓库自身运行确保 0 隐私泄漏。
+- **风险及具体影响**：R1。若隐私正则过宽会误报示例代码，过窄可能漏检真实联系方式；需区分 `examples/` 明确标记的虚构测试号码（如 `138-0000-0000` / `example.com` 白名单）与真实个人敏感信息。
+- **状态与证据**：实施：完成｜验证：通过（`tests/test_init_and_privacy.py` 覆盖独立部署、`--upgrade` 用户定制保留、源目录写保护及全仓 73 文件 `privacy_check.py` 零泄漏扫描）｜审查：不适用
+- **当前适用性**：active

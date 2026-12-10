@@ -1,0 +1,23 @@
+# Phase 02：参数化 DOCX 默认模板构建器、PDF 导出与中文网申/AI 腔审计
+
+- **目标与范围**：
+  - 实现 `templates/themes/default-zh-single.json`：1:1 复刻实战打磨成熟的微软雅黑/Arial 单栏中文简历主题配置（窄页边距、1 行 2 列无边框抬头表、有照/无照自适应、标题底部分隔线、13pt/11.5pt/11pt 层级、加粗前缀要点、`||` 制表位技能栏、可选网申兼容标准教育栏）。
+  - 实现 `scripts/build_resume.py`：解析受控 Markdown 简历源码（`<!-- resume-header:start/end -->` 与 `<!-- resume-body:start/end -->`）及主题配置，**纯代码从零生成干净可编辑的 `.docx`**（无外部 `reference_sha256` 依赖，支持自动缩放压缩证件照、外部超链接关系写入、文档元数据清理）。
+  - 实现 `scripts/export_pdf.py`（及 Windows Word/WPS COM 辅助脚本）：支持跨平台导出 PDF、统计实际页数、一页溢出诊断，并在安装了 `pymupdf` 时输出逐页渲染 PNG 供视觉检查。
+  - 实现 `scripts/audit_resume.py`：确定性检查 ① 中文 AI 空洞套话与无证据夸大词；② 未清理的 `待确认` / `TODO` 标记；③ 模拟国内北森/Moka 网申纯文本流抽取，对缺少明确教育起止年月等易错填项输出预警。
+- **非目标**：不做复杂的网页富文本编辑器或多栏花哨海报模板。
+- **依据**：[Product-Spec.md](../Product-Spec.md) `REQ-03`、`REQ-04`、`AC-02`、`AC-03`。
+- **depends_on**：`Phase 01`（工作区目录约定与隐私分级定义）。
+- **supersedes**：无。
+- **任务与预期产物**：
+  - `templates/themes/default-zh-single.json`
+  - `scripts/build_resume.py`
+  - `scripts/export_pdf.py` 与 `scripts/export_docx_pdf.ps1`
+  - `scripts/audit_resume.py`
+  - `requirements.txt`（轻量依赖声明）
+- **验收与验证**：
+  - 分别对“带照片 + 紧凑抬头”、“无照片 + 紧凑抬头”、“网申标准教育栏”三种输入运行 `build_resume.py`，校验生成的 `.docx` XML 结构合法、超链接有效、图片尺寸受控，并用本地环境导出 PDF 验证一页版式与逐页文本顺序。
+  - 对含典型套话和缺教育起止年月的测试样本运行 `audit_resume.py`，核验告警准确度。
+- **风险及具体影响**：R1。`python-docx` 默认中文字体（`eastAsia`）与表格边框、超链接 XML 容易因缺属性回退宋体或出现多余下划线，需在底层 `oxml` 显式写入 `w:rFonts`、`w:keepNext`、`w:keepLines` 并编写自动化 XML 断言测试。
+- **状态与证据**：实施：完成｜验证：通过（`tests/test_build_and_audit.py` 覆盖有照/无照/`--mode ats` OpenXML `CT_PPrBase` 顺序与 `<w:fonts>` 校验、套话/禁用词/北森解析预警；并通过本地 Microsoft Word COM 实际导出 1 页 PDF 视觉渲染检查）｜审查：不适用
+- **当前适用性**：active

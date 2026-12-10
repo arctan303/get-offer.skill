@@ -1,0 +1,4 @@
+interface:
+  display_name: "选岗预检与投递台账 (Job Pipeline)"
+  short_description: "执行 JD 硬门槛预检、防重投递台账快照绑定，并生成直投邮件与网申表单配套包。"
+  default_prompt: "Use $job-pipeline to evaluate these roles, prepare my application kit, and update the pipeline ledger."

@@ -1,0 +1,22 @@
+# 临时渲染、预览缓冲与本地环境缓存
+.work/
+.deps/
+tmp/
+
+# Python 缓存与虚拟环境
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+
+# Office 临时锁文件
+~$*.docx
+~$*.pptx
+~$*.xlsx
+*.tmp
+
+# 系统杂项
+.DS_Store
+Thumbs.db
+desktop.ini
+*.log

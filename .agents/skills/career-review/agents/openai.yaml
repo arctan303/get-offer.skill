@@ -1,0 +1,4 @@
+interface:
+  display_name: "面试复盘与漏斗诊断 (Career Review)"
+  short_description: "区分知识盲区与临场卡壳，按渠道统计投递转化漏斗并回写求职长期决策。"
+  default_prompt: "Use $career-review to debrief my recent interviews or diagnose my application conversion funnel."

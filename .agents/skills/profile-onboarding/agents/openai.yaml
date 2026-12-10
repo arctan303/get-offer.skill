@@ -1,0 +1,4 @@
+interface:
+  display_name: "冷启动建库 (Profile Onboarding)"
+  short_description: "从旧简历或口述快速建立结构化求职事实库与岗位族，仅追问高价值缺口。"
+  default_prompt: "Use $profile-onboarding to extract or update my career fact base following AGENTS.md."

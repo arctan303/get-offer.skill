@@ -1,0 +1,4 @@
+interface:
+  display_name: "面试调档与追问陪练 (Interview Coach)"
+  short_description: "一键调出投递快照，生成一页临场关键词提示卡（Cue Card）并开展多轮深挖追问陪练。"
+  default_prompt: "Use $interview-coach to recall my submitted resume for this company, build a one-page Cue Card, and drill follow-up questions."

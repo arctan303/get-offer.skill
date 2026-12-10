@@ -1,0 +1,79 @@
+{
+  "name": "default-zh-single",
+  "description": "克制紧凑的中文单栏简历默认主题（微软雅黑 + Arial，支持左文右照/无照自适应抬头与一页高信息密度排版）",
+  "page": {
+    "width_dxa": 11906,
+    "height_dxa": 16838,
+    "margin_top_dxa": 490,
+    "margin_bottom_dxa": 461,
+    "margin_left_dxa": 720,
+    "margin_right_dxa": 720
+  },
+  "header": {
+    "photo_cell_width_dxa": 1440,
+    "photo_max_width_emu": 868680,
+    "photo_max_height_emu": 1158240,
+    "attribute_columns": 2,
+    "full_width_keys": ["教育", "求职意向", "摘要"],
+    "name_size_pt": 22.0,
+    "name_bold": false,
+    "identity_size_pt": 10.5,
+    "identity_bold": false,
+    "attr_size_pt": 10.0,
+    "full_width_size_pt": 9.5,
+    "label_color": "666666",
+    "value_color": "111111",
+    "divider_border_sz": 9,
+    "divider_color": "111111",
+    "divider_after_dxa": 48
+  },
+  "skill_tab_stops": [2700, 5400, 8100],
+  "fonts": {
+    "title": {"latin": "Arial", "eastAsia": "微软雅黑"},
+    "header_label": {"latin": "Arial", "eastAsia": "微软雅黑"},
+    "header": {"latin": "Arial", "eastAsia": "微软雅黑"},
+    "section": {"latin": "Arial", "eastAsia": "微软雅黑"},
+    "entry": {"latin": "Arial", "eastAsia": "微软雅黑"},
+    "meta": {"latin": "Arial", "eastAsia": "微软雅黑"},
+    "skill": {"latin": "Arial", "eastAsia": "微软雅黑"},
+    "bullet": {"latin": "Arial", "eastAsia": "微软雅黑"}
+  },
+  "roles": {
+    "section": {
+      "size": 13.0,
+      "bold": true,
+      "color": "111111",
+      "before": 100,
+      "after": 40,
+      "line": 240,
+      "bottom_border_sz": 5,
+      "bottom_border_color": "111111"
+    },
+    "skill": {
+      "size": 11.0,
+      "color": "111111",
+      "before": 0,
+      "after": 20,
+      "line": 230
+    },
+    "entry": {
+      "size": 11.5,
+      "bold": true,
+      "color": "111111",
+      "meta_size": 9.5,
+      "meta_color": "666666",
+      "before": 70,
+      "after": 20,
+      "line": 240
+    },
+    "bullet": {
+      "size": 11.0,
+      "color": "111111",
+      "before": 0,
+      "after": 12,
+      "line": 230,
+      "indent_left_dxa": 230,
+      "indent_hanging_dxa": 158
+    }
+  }
+}

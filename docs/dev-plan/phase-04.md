@@ -1,0 +1,23 @@
+# Phase 04：虚构候选人完整闭环样例、自动化测试与开源文档验收
+
+- **目标与范围**：
+  - 构建 `examples/demo-candidate/`（虚构候选人“林远 · 2027 届机械电子工程 / 机电与机器人结构方向”）：展示完整的结构化事实卡、冲突待确认记录、岗位族选材规则、专项简历 Markdown 源码、由 `build_resume.py` 实际编译出的样板 `.docx`（及若本地环境支持导出的样板 `.pdf`）、投递台账（含直投邮件与网申粘贴块）、一页临场提示卡 `Cue Card` 与阶段漏斗复盘。
+  - 编写 `tests/` 端到端 `unittest` 自动化回归测试套件，覆盖全部脚本（初始化、隐私检查、DOCX 构建、有照/无照、网申审计、去 AI 腔审计、三态流转与调档、Skill 结构校验）。
+  - 编写开源项目首页 `README.md` 与快速上手指南 `docs/quickstart.md`（针对非重度开发求职者提供 3 分钟上手路径与常用对话指令示例）。
+  - 执行全仓最终隐私清查（确保 0 处真实个人信息残留）与 Git 本地提交验收。
+- **非目标**：未经用户明确授权不执行 `git push` 或发布外部 Release。
+- **依据**：[Product-Spec.md](../Product-Spec.md) `REQ-07` 及 `AC-01`～`AC-05`。
+- **depends_on**：`Phase 01`、`Phase 02`、`Phase 03` 全部脚本与 Skills 产物。
+- **supersedes**：无。
+- **任务与预期产物**：
+  - `examples/demo-candidate/` 完整示例工作区与编译样板
+  - `tests/test_*.py` 自动化测试套件与 Skill/链接检查脚本
+  - `README.md`、`docs/quickstart.md`
+  - 更新后的 `docs/README.md` 与 `docs/DEV-PLAN.md` 验收记录
+- **验收与验证**：
+  - `python -B -m unittest discover -s tests -v` 全部通过。
+  - `python scripts/privacy_check.py --root .` 通过，零真实个人信息。
+  - 用构建脚本在 `examples/demo-candidate/` 完整跑通构建、审计、转正、快照与调档，核验最终文件版式。
+- **风险及具体影响**：R1（本地开源准备）；若后续授权公开 `git push`，需在推送前复核全仓 commit 历史零隐私数据。
+- **状态与证据**：实施：完成｜验证：通过（`python -B -m unittest discover -s tests -v` 8 项测试全部通过；`examples/demo-candidate/` 全套编译、转正、快照与调档实测通过；全仓 `privacy_check.py` 0 告警）｜审查：不适用
+- **当前适用性**：active

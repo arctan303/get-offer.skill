@@ -1,0 +1,4 @@
+interface:
+  display_name: "简历定制与构建 (Resume Tailor)"
+  short_description: "按岗位选材改写无 AI 腔中文简历，纯代码生成默认单栏可编辑 DOCX/PDF 并完成网申解析预检。"
+  default_prompt: "Use $resume-tailor to tailor, build, and audit my resume for this target role."
